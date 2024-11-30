@@ -1,5 +1,3 @@
-# Config API
-
 Like the Cloth Config API, this mod has a way to automatically build the config screen and the widgets to configure the values.  
 
 ## Config Class
