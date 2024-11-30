@@ -1,5 +1,3 @@
-# Events API
-
 One of my mods, [Ender Eyes](https://modrinth.com/mod/ender-eyes), makes a lot of changes to the config option's default and max values and after applying those changes on the client-side, sends a packet to the server to make those changes visible to all players.  
 
 ## Methods
