@@ -22,3 +22,28 @@ An `int` config option needs to,
 To add sections, 
 
 - A field needs to be decorated with the [`@ConfigEntry.Gui.Section`](../blob/master/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/annotation/ConfigEntry.java) annotation.
+
+## Registering
+
+There is no single way to register your config class, but it may look something like this:
+
+```java
+
+// YourConfigClass.class
+
+@Config(name = "your-config", /* optional --> */ file = "your-config")
+public class YourConfigClass implements ConfigData {
+    // fields, method getters, config event implementations, and annotations
+}
+
+// YourMod.class (Client Entrypoint)
+
+public class YourMod implements ClientModInitializer {
+    public static final YourConfigClass config = ConfigRegistry.register(YourConfigClass.class).getConfig();
+
+    @Override
+    public void onInitializeClient() {
+        // initialization code
+    }
+}
+```
