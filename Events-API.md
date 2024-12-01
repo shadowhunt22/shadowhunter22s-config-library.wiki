@@ -2,7 +2,7 @@ One of my mods, [Ender Eyes](https://modrinth.com/mod/ender-eyes), makes a lot o
 
 ## Methods
 
-To support this behavior, this mod provides the following, *optionally implemented*, methods from [`ConfigData`](../blob/master/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/api/v1/config/ConfigData.java):     
+To support this behavior, this mod provides the following, *optionally implemented*, methods from [`ConfigData`](../blob/-/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/api/v1/config/ConfigData.java):     
 
 - `ConfigData#afterMigration`
 - `ConfigData#afterLoad`
@@ -10,4 +10,4 @@ To support this behavior, this mod provides the following, *optionally implement
 - `ConfigData#afterChange`
 - `ConfigData#afterScreenClose`
 
-See [`ConfigData`](../blob/master/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/api/v1/config/ConfigData.java) for a description of each method.
+See [`ConfigData`](../blob/-/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/api/v1/config/ConfigData.java) for a description of each method.
