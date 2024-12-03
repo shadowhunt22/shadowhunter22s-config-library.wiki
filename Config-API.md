@@ -25,7 +25,9 @@ To add sections,
 
 ## Registering
 
-There is no single way to register your config class, but it may look something like this:
+There is no single way to register your config class, but depending on how you do it may require this API to be a hard dependency for others to install.
+
+### Simple Way, But Hard Dependency
 
 ```java
 
@@ -39,11 +41,58 @@ public class YourConfigClass implements ConfigData {
 // YourMod.class (Client Entrypoint)
 
 public class YourMod implements ClientModInitializer {
-    public static final YourConfigClass config = ConfigRegistry.register(YourConfigClass.class).getConfig();
+    public static final YourConfigClass CONFIG = ConfigRegistry.register(YourConfigClass.class).getConfig();
 
     @Override
     public void onInitializeClient() {
         // initialization code
+    }
+}
+```
+
+### Less Simple Way, But Optional Dependency
+
+```java
+// AbstractYourConfigClass.class
+
+public interface AbstractYourConfigClass {
+    // method getters that return booleans.  example:
+
+    boolean getOptionA();
+    boolean getOptionB();
+    boolean getOptionC();
+}
+
+// YourConfigClass.class
+
+public class YourConfigClass implements ConfigData, AbstractYourConfigClass {
+    // implementation of methods in AbstractYourConfigClass.class
+
+    // fields, method getters, config event implementations, and annotations
+}
+
+// DefaultYourConfigClass.class
+
+public class DefaultYourConfigClass.class implements AbstractYourConfig {
+    // implementation of methods in AbstractYourConfig.class
+}
+
+// YourMod.class (Client Entrypoint)
+
+public class YourMod implements ClientModInitializer {
+    public static final AbstractYourConfig CONFIG;
+
+    @Override
+    public void onInitializeClient() {
+        // initialization code
+    }
+
+    static {
+        if (FabricLoader.getInstance().isModLoaded("shadowhunter22s-config-library")) {
+            CONFIG = ConfigRegistry.register(YourConfigClass.class).getConfig();
+        } else {
+            CONFIG = new DefaultYourConfigClass();
+        }
     }
 }
 ```
