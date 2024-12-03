@@ -65,16 +65,17 @@ public interface AbstractYourConfigClass {
 
 // YourConfigClass.class
 
+@Config(name = "your-config", /* optional --> */ file = "your-config")
 public class YourConfigClass implements ConfigData, AbstractYourConfigClass {
-    // implementation of methods in AbstractYourConfigClass.class
+    // implementation of method getters from AbstractYourConfigClass.class
 
-    // fields, method getters, config event implementations, and annotations
+    // fields, config event implementations, and annotations
 }
 
 // DefaultYourConfigClass.class
 
 public class DefaultYourConfigClass.class implements AbstractYourConfig {
-    // implementation of methods in AbstractYourConfig.class
+    // implementation of method getters from AbstractYourConfig.class
 }
 
 // YourMod.class (Client Entrypoint)
