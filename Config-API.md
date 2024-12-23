@@ -13,6 +13,14 @@ An `int` config option needs to,
 
 - Be decorated with the [`@ConfigEntry.Integer`](../blob/-/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/annotation/ConfigEntry.java) annotation and specify a `min` and `max` value.
 
+A `float` config option needs to,
+
+- Be decorated with the [`@ConfigEntry.Float`](../blob/-/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/annotation/ConfigEntry.java) annotation and specify a `min` and `max` value.
+
+A `double` config option needs to,
+
+- Be decorated with the [`@ConfigEntry.Double`](../blob/-/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/annotation/ConfigEntry.java) annotation and specify a `min` and `max` value.
+
 ## Categories
 
 - A field needs to be decorated with the [`@ConfigEntry.Gui.Category`](../blob/-/src/client/java/dev/shadowhunter22/shadowhunter22sconfiglibrary/annotation/ConfigEntry.java) annotation.
